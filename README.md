@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wellness Week — Healthy Habit Tracker
 
-## Getting Started
+A one-week habit tracker: choose a handful of healthy habits, tap the days you show up, and watch the week fill with colour.
 
-First, run the development server:
+**Live demo:** https://your-project.vercel.app _(replace with your Vercel link)_
+
+## Purpose
+
+Final project for the Web Design course. The goal is a polished, responsive, accessible front-end application built with modern tools — no backend, no database, no login. All data lives in a typed TypeScript array and in React state.
+
+## Features
+
+- **Welcome panel** with a large animated ring showing overall weekly progress
+- **Habit cards** — per-habit progress ring, streak counter and Mon–Sun day toggles
+- **Add / remove habits** with a small validated form (name + category)
+- **Category filter** — Health, Mind, Fitness, Nutrition, Sleep
+- **Weekly heatmap** (habits × days) with animated cells, a "today" marker and daily completion bars
+- **Category breakdown** with progress bars
+- **Personalised focus tip** for your weakest area, plus general habit advice
+- **Statistics cards** — check-ins, best streak, perfect days, strongest area
+- **Empty states** for an empty filter or when every habit is removed
+- **Reset demo data** button
+- Progress is saved in `localStorage` (safe fallback if storage is unavailable)
+- Mobile-first layout (360 px → desktop), keyboard accessible, respects `prefers-reduced-motion`
+
+## Technologies
+
+- [Next.js](https://nextjs.org/) (App Router) + React
+- TypeScript
+- Tailwind CSS v4 + a small hand-written `globals.css` (custom properties, selectors, pseudo-classes)
+- `next/font` (Bricolage Grotesque, Instrument Serif, JetBrains Mono) and `next/image`
+
+## Getting started
+
+Requirements: Node.js 20+ and npm.
 
 ```bash
+git clone https://github.com/your-username/wellness-week.git
+cd wellness-week
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/          layout.tsx, page.tsx, globals.css
+  components/   Header, WelcomePanel, HabitTracker, HabitCard, CategoryFilter,
+                AddHabitForm, WeekGrid, ProgressRing, TipCard, StatCard, EmptyState, Footer
+  data/         habits.ts — types and demo data
+  lib/          stats.ts — progress and streak calculations
+public/         illustration-week.svg
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Your Name] — Web Design course, 2026
