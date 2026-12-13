@@ -2,7 +2,7 @@
 
 A one-week habit tracker: choose a handful of healthy habits, tap the days you show up, and watch the week fill with colour.
 
-**Live demo:** https://your-project.vercel.app _(replace with your Vercel link)_
+**Live demo:** https://wellness-week.vercel.app/
 
 ## Purpose
 
