@@ -15,7 +15,7 @@ export default function CategoryFilter({ active, counts, onChange }: CategoryFil
   ];
 
   return (
-    <div role="group" aria-label="Filter habits by category" className="flex flex-wrap gap-2">
+    <div role="group" aria-label="Filter habits by category" className="flex flex-wrap gap-1.5 sm:gap-2">
       {options.map(({ id, color }) => {
         const isActive = active === id;
         return (
@@ -24,7 +24,7 @@ export default function CategoryFilter({ active, counts, onChange }: CategoryFil
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(id)}
-            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.8rem] font-medium sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm transition-all duration-200 ${
               isActive
                 ? "border-ink bg-ink text-bg"
                 : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink"

@@ -99,7 +99,7 @@ export default function WelcomePanel({
           label="Overall weekly progress"
           size={240}
           stroke={18}
-          className="relative mx-auto my-6 w-56 drop-shadow-[0_0_24px_rgb(200_241_53/0.25)] sm:w-64"
+          className="relative mx-auto my-6 w-56 drop-shadow-[0_0_24px_rgb(200_241_53/0.25)] sm:w-64 lg:w-72"
         >
           <span className="text-6xl font-bold tracking-tighter sm:text-7xl">
             {overall}

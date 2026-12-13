@@ -32,7 +32,7 @@ export default function AddHabitForm({ onAdd }: AddHabitFormProps) {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="add-habit-title"
-      className="flex flex-col gap-4 rounded-card border border-dashed border-line-strong bg-surface/40 p-5"
+      className="flex flex-col gap-4 rounded-card border border-dashed border-line-strong bg-surface/40 p-5 lg:col-span-2"
     >
       <div>
         <h3 id="add-habit-title" className="text-lg font-semibold tracking-tight">
@@ -41,6 +41,7 @@ export default function AddHabitForm({ onAdd }: AddHabitFormProps) {
         <p className="text-sm text-muted">Small and specific works best.</p>
       </div>
 
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start">
       <div className="flex flex-col gap-1.5">
         <label htmlFor="habit-name" className="text-sm font-medium">
           Habit name
@@ -104,10 +105,11 @@ export default function AddHabitForm({ onAdd }: AddHabitFormProps) {
           </svg>
         </div>
       </div>
+      </div>
 
       <button
         type="submit"
-        className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 font-semibold text-bg transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_var(--lime)] active:translate-y-0"
+        className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 lg:self-start lg:px-8 font-semibold text-bg transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_var(--lime)] active:translate-y-0"
       >
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
           <path d="M12 5v14M5 12h14" strokeLinecap="round" />
