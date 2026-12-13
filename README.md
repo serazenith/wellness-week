@@ -35,7 +35,7 @@ Final project for the Web Design course. The goal is a polished, responsive, acc
 Requirements: Node.js 20+ and npm.
 
 ```bash
-git clone https://github.com/your-username/wellness-week.git
+git clone https://github.com/serazenith/wellness-week.git
 cd wellness-week
 npm install
 npm run dev
@@ -64,4 +64,4 @@ public/         illustration-week.svg
 
 ## Author
 
-[Your Name] — Web Design course, 2026
+Serzhan Amanbay — Web Design course, 2026

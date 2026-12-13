@@ -9,9 +9,8 @@ const NAV_LINKS: NavItem[] = [
   { href: "#stats", label: "Stats" },
 ];
 
-// Replace with your real repository URL and name before submitting.
-const REPO_URL = "https://github.com/your-username/wellness-week";
-const AUTHOR = "[Your Name]";
+const REPO_URL = "https://github.com/serazenith/wellness-week";
+const AUTHOR = "Serzhan Amanbay";
 
 export default function Home() {
   return (
