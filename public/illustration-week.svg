@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <defs>
+    <radialGradient id="sun" cx="0.5" cy="1" r="0.75">
+      <stop offset="0" stop-color="#C8F135" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#C8F135" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#C8F135" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4FF7A"/>
+      <stop offset="1" stop-color="#8FBF12"/>
+    </linearGradient>
+    <linearGradient id="leaf2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D6FA5A"/>
+      <stop offset="1" stop-color="#6E9A0A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sunrise glow -->
+  <ellipse cx="240" cy="330" rx="230" ry="200" fill="url(#sun)"/>
+
+  <!-- seven arcs: one per day of the week -->
+  <g stroke-linecap="round" stroke-width="5">
+    <path d="M40 330a200 200 0 0 1 400 0" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <path d="M65 330a175 175 0 0 1 350 0" stroke="#93A8FF" stroke-opacity="0.55" stroke-dasharray="120 430"/>
+    <path d="M90 330a150 150 0 0 1 300 0" stroke="#FCD34D" stroke-opacity="0.6" stroke-dasharray="200 300"/>
+    <path d="M115 330a125 125 0 0 1 250 0" stroke="#FF8A65" stroke-opacity="0.7" stroke-dasharray="150 300"/>
+    <path d="M140 330a100 100 0 0 1 200 0" stroke="#C4B5FD" stroke-opacity="0.75" stroke-dasharray="230 100"/>
+    <path d="M165 330a75 75 0 0 1 150 0" stroke="#5EEAD4" stroke-opacity="0.8"/>
+    <path d="M190 330a50 50 0 0 1 100 0" stroke="#C8F135"/>
+  </g>
+
+  <!-- sprout -->
+  <path d="M240 330c0-40 2-78 8-110" stroke="#C8F135" stroke-width="5" stroke-linecap="round"/>
+  <path d="M246 236c-6-40-38-66-82-62 4 42 38 66 82 62z" fill="url(#leaf)"/>
+  <path d="M250 214c12-44 52-66 96-56-10 44-50 64-96 56z" fill="url(#leaf2)"/>
+  <path d="M246 236c-18-18-40-32-64-46" stroke="#0B0D0A" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M252 212c22-14 46-26 74-38" stroke="#0B0D0A" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- moon & sparkles -->
+  <path d="M398 70a26 26 0 1 1-22-40 20 20 0 0 0 22 40z" fill="#C4B5FD"/>
+  <g fill="#F2F5EA">
+    <circle cx="90" cy="90" r="2.5" fill-opacity="0.7"/>
+    <circle cx="140" cy="44" r="1.8" fill-opacity="0.5"/>
+    <circle cx="330" cy="40" r="1.8" fill-opacity="0.5"/>
+    <circle cx="430" cy="150" r="2.2" fill-opacity="0.6"/>
+    <circle cx="56" cy="190" r="1.6" fill-opacity="0.4"/>
+  </g>
+  <path d="M110 140l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#C8F135"/>
+  <path d="M372 228l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FF8A65"/>
+</svg>

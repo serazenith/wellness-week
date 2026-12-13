@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   1. Design tokens (CSS custom properties)
+   --------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* surfaces */
+  --bg: #0b0d0a;
+  --surface: #12150f;
+  --surface-2: #191d15;
+  --surface-3: #22271c;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+
+  /* text */
+  --text: #f2f5ea;
+  --muted: #a1a995;
+  --subtle: #6f7766;
+
+  /* accents */
+  --lime: #c8f135;
+  --lime-soft: rgb(200 241 53 / 0.14);
+  --coral: #ff7a59;
+  --lavender: #c4b5fd;
+
+  /* shape & motion */
+  --radius-sm: 0.625rem;
+  --radius: 1rem;
+  --radius-lg: 1.75rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ring-focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--lime);
 }
 
+/* Expose tokens to Tailwind as utilities: bg-surface, text-muted, border-line … */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-lime: var(--lime);
+  --color-lime-soft: var(--lime-soft);
+  --color-coral: var(--coral);
+  --color-lavender: var(--lavender);
+
+  --font-sans: var(--font-bricolage);
+  --font-serif: var(--font-instrument);
+  --font-mono: var(--font-jetbrains);
+
+  --radius-card: var(--radius-lg);
+
+  --animate-enter: enter 0.45s var(--ease-out) both;
+  --animate-pop: pop 0.4s var(--ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------------------------------------------------------------
+   2. Base / reset
+   --------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* anchors land below the sticky header */
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--bg);
+}
+
+/* One consistent, highly visible keyboard focus style for every control.
+   :focus-visible only fires for keyboard users, so mouse clicks stay clean. */
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+/* Links inside running text — but not the ones styled as buttons/pills. */
+a:not([class*="btn"]):not(.nav-link) {
+  text-underline-offset: 0.2em;
+}
+
+/* ---------------------------------------------------------------
+   3. Component-level rules (cascade & specificity demo)
+   --------------------------------------------------------------- */
+
+/* Day cells in the weekly grid: state comes from the ARIA attribute,
+   so the visual state can never drift from what screen readers hear. */
+.day-cell {
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.day-cell:hover:not([aria-pressed="true"]) {
+  border-color: var(--line-strong);
+  background-color: var(--surface-3);
+}
+
+.day-cell[aria-pressed="true"] {
+  background-color: var(--lime);
+  border-color: var(--lime);
+  color: var(--bg);
+  box-shadow: 0 0 18px -4px rgb(200 241 53 / 0.55);
+  animation: pop 0.4s var(--ease-out);
+}
+
+.day-cell:active {
+  transform: scale(0.92);
+}
+
+/* Today column marker (higher specificity than the base cell rule). */
+.day-cell.is-today:not([aria-pressed="true"]) {
+  border-color: rgb(255 122 89 / 0.6);
+}
+
+/* Navigation underline that grows on hover/focus. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Cards removed from the list fade + shrink before they leave state. */
+.is-leaving {
+  opacity: 0;
+  transform: scale(0.94) translateY(6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Subtle dotted grid texture used behind the hero. */
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------------------------------------------------------------
+   4. Respect users who prefer less motion
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
